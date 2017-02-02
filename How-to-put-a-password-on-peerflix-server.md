@@ -37,11 +37,11 @@ to create the login, type :
 
 
 
-`auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/users` 
-`auth_param basic children 5`
-`auth_param basic realm SQUID Auth by Simon S `
-`auth_param basic credentialsttl 2 hours`
-`acl Users proxy_auth REQUIRED`
+`auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/users`  \n
+`auth_param basic children 5` \n
+`auth_param basic realm SQUID Auth by Simon S ` \n
+`auth_param basic credentialsttl 2 hours` \n
+`acl Users proxy_auth REQUIRED` \
 
 Lines explications : 
 `/usr/lib/squid/basic_ncsa_auth` : NSCA auth program
