@@ -54,10 +54,11 @@ Lines explinations :
 *  `auth_param basic credentialsttl 2 hours` : time for the session.
 *  `acl Users proxy_auth REQUIRED` : Set auth required for users 
 
-**Then you must add a rule to your firewall to deny all connection without localhost to port 9000**
-
 To reload, start & stop the squid service, in ubuntu it's : 
 *  ` sudo service squid <start|stop|reload|status>`
+
+
+**Then you must add a rule to your firewall to deny all connection without localhost to port 9000**
 
 Here I used ufw:
 * `sudo ufw deny port 9000`
