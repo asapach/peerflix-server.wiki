@@ -5,14 +5,15 @@ Welcome to the peerflix-server wiki!
 ## A question Who everyone is currently asking :
 ### How to add a NCSA Auth (Http authentification) to Peerflix-server :
 
+***
 **My server : Ubuntu 16.04, peerflix server is running on port 9000.**
 I used that way (it's safe & prevent your peerflix-server from dos attacks) : 
 
-***
+
  * So you must setup squid on your computer : http://wiki.squid-cache.org/SquidFaq/BinaryPackages#KnowledgeBase.2FUbuntu.Squid-3.3 (for several distribution, it is pre-installed).
  * Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
 
-***
+
 
 **->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-cache.org/SquidFaq/ReverseProxy)**
 
