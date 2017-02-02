@@ -19,10 +19,10 @@ _->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-
 
 **In summary, I added this lines from the tutorial :**
 
-`http_port 8080 accel defaultsite=streaming.str`
+                 `http_port 8080 accel defaultsite=streaming.str`
 (here is the port where squid is listening on(8080), `accel` define that squid is running in reverse mode. `defaultsite=streaming.str` is the Host header returned by squid, put what you want)
 
-`cache_peer 127.0.0.1 parent 9000 0 no-query originserver`
+                  `cache_peer 127.0.0.1 parent 9000 0 no-query originserver`
 (the service to forward, here this is my peerflix-server who is running on the port 9000 on localhost (127.0.0.1)
 
 **And I followed an another tutorial to put an NSCA auth on squid.**
