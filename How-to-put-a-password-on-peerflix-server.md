@@ -37,24 +37,24 @@ to create the login, type :
 
 
 
-> `auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/users`  
-> `auth_param basic children 5` 
-> `auth_param basic realm SQUID Auth by Simon S ` 
-> `auth_param basic credentialsttl 2 hours`
-> `acl Users proxy_auth REQUIRED` 
+*  `auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/users`  
+*  `auth_param basic children 5` 
+*  `auth_param basic realm SQUID Auth by Simon S ` 
+*  `auth_param basic credentialsttl 2 hours`
+*  `acl Users proxy_auth REQUIRED` 
 
 Lines explinations : 
-> `/usr/lib/squid/basic_ncsa_auth` : NSCA auth program
-> `/etc/squid/users `: where is located your NSCA passwords
-> `auth_param basic realm SQUID Auth by Simon S ` : 'SQUID Auth by Simon S' is the text in the auth pop-up
-> `auth_param basic credentialsttl 2 hours` : time for the session.
-> `acl Users proxy_auth REQUIRED` : Set to required for users the authentifcation
+*  `/usr/lib/squid/basic_ncsa_auth` : NSCA auth program
+*  `/etc/squid/users `: where is located your NSCA passwords
+*  `auth_param basic realm SQUID Auth by Simon S ` : 'SQUID Auth by Simon S' is the text in the auth pop-up
+*  `auth_param basic credentialsttl 2 hours` : time for the session.
+*  `acl Users proxy_auth REQUIRED` : Set to required for users the authentifcation
 
 Then you must add a rule to your firewall to deny all connection without localhost to port 9000
 
 Here I used ufw:
-> `sudo ufw deny port 9000`
-> `sudo ufw allow from 127.0.0.1 to 127.0.0.1 port 9000`
+** `sudo ufw deny port 9000`**
+ **`sudo ufw allow from 127.0.0.1 to 127.0.0.1 port 9000`**
 
 It's working on vlc (android & pc) because vlc support http auth.
 
