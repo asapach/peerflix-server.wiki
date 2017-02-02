@@ -25,9 +25,9 @@ _->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-
                   cache_peer 127.0.0.1 parent 9000 0 no-query originserver
 (the service to forward, here this is my peerflix-server who is running on the port 9000 on localhost (127.0.0.1)
 
-**And I followed an another tutorial to put an NSCA auth on squid.**
+**And I followed an another tutorial to put an NSCA auth on squid : **
 
-I created the password file (run theses command in root user, `sudo -i`)
+I created the password file (run theses commands in root user, `sudo -i`)
 
 *  `truncate -s 0 /etc/squid/users` -> create the file
 *  `chown root:proxy /etc/squid/users` -> set permissions
@@ -52,7 +52,7 @@ Lines explinations :
 *  `/etc/squid/users `: where is located your NSCA passwords
 *  `auth_param basic realm SQUID Auth by Simon S ` : 'SQUID Auth by Simon S' is the text in the auth pop-up
 *  `auth_param basic credentialsttl 2 hours` : time for the session.
-*  `acl Users proxy_auth REQUIRED` : Set to required for users the authentifcation
+*  `acl Users proxy_auth REQUIRED` : Set auth required for users 
 
 **Then you must add a rule to your firewall to deny all connection without localhost to port 9000**
 
