@@ -8,8 +8,8 @@ Welcome to the peerflix-server wiki!
 **My server : Ubuntu 16.04, peerflix server is running on port 9000.**
 I used that way (it's safe & prevent your peerflix-server from dos attacks) : 
 
-* So you must setup squid on your computer : http://wiki.squid-cache.org/SquidFaq/BinaryPackages#KnowledgeBase.2FUbuntu.Squid-3.3 (for several distribution, it is pre-installed).
-* Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
+### * So you must setup squid on your computer : http://wiki.squid-cache.org/SquidFaq/BinaryPackages#KnowledgeBase.2FUbuntu.Squid-3.3 (for several distribution, it is pre-installed).
+### * Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
 
 ->To edit my squid's config file, I followed this tutorial : http://wiki.squid-cache.org/SquidFaq/ReverseProxy
 
@@ -25,9 +25,9 @@ And I followed an another tutorial to put an NSCA auth on squid.
 
 I created the password file (run theses command in root user, `sudo -i`)
 
-`truncate -s 0 /etc/squid/users` -> create the file
-`chown root:proxy /etc/squid/users` -> set permissions
-`chmod 0640 /etc/squid/users` -> set permissions
+*  `truncate -s 0 /etc/squid/users` -> create the file
+*  `chown root:proxy /etc/squid/users` -> set permissions
+*  `chmod 0640 /etc/squid/users` -> set permissions
 
 to create the login, type : 
 `htpasswd -m /etc/squid/users <username>`
