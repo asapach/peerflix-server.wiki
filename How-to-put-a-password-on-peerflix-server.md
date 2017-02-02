@@ -62,7 +62,7 @@ To reload, start & stop the squid service, in ubuntu it's :
 
 Here I used ufw:
 * `sudo ufw deny port 9000`
-*`sudo ufw allow from 127.0.0.1 to 127.0.0.1 port 9000`
+* `sudo ufw allow from 127.0.0.1 to 127.0.0.1 port 9000`
 
 
 It's working on vlc (android & pc) because vlc support http auth.
