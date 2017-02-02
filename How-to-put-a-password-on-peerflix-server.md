@@ -15,9 +15,9 @@ I used that way (it's safe & prevent your peerflix-server from dos attacks) :
 
 
 
-**->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-cache.org/SquidFaq/ReverseProxy)**
+_->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-cache.org/SquidFaq/ReverseProxy)_
 
-_In summary, I added this lines from the tutorial :_
+**In summary, I added this lines from the tutorial :**
 
 `http_port 8080 accel defaultsite=streaming.str`
 (here is the port where squid is listening on(8080), `accel` define that squid is running in reverse mode. `defaultsite=streaming.str` is the Host header returned by squid, put what you want)
