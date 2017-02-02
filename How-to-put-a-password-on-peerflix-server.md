@@ -9,11 +9,11 @@ Welcome to the peerflix-server wiki!
 I used that way (it's safe & prevent your peerflix-server from dos attacks) : 
 
 * So you must setup squid on your computer : http://wiki.squid-cache.org/SquidFaq/BinaryPackages#KnowledgeBase.2FUbuntu.Squid-3.3 (for several distribution, it is pre-installed).
-* Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy
+* Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
 
-->To edit my config file, I followed this tutorial : http://wiki.squid-cache.org/SquidFaq/ReverseProxy
+->To edit my squid's config file, I followed this tutorial : http://wiki.squid-cache.org/SquidFaq/ReverseProxy
 
-In summary, I added this lines :
+In summary, I added this lines from the tutorial :
 
 `http_port 8080 accel defaultsite=streaming.str`
 (here is the port where squid is listening on(8080), `accel` define that squid is running in reverse mode. `defaultsite=streaming.str` is the Host header returned by squid, put what you want)
