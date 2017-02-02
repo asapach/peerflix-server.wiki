@@ -8,18 +8,15 @@ Welcome to the peerflix-server wiki!
 **My server : Ubuntu 16.04, peerflix server is running on port 9000.**
 I used that way (it's safe & prevent your peerflix-server from dos attacks) : 
 
-
+***
  * So you must setup squid on your computer : http://wiki.squid-cache.org/SquidFaq/BinaryPackages#KnowledgeBase.2FUbuntu.Squid-3.3 (for several distribution, it is pre-installed).
+ * Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
 
 ***
 
- * Then in the squid configuration file (`/etc/squid/squid.conf`, don't forget to make a back up) you must setup squid as a reverse proxy :
+**->To edit my squid's config file, I followed this [tutorial](http://wiki.squid-cache.org/SquidFaq/ReverseProxy)**
 
-
-
-->To edit my squid's config file, I followed this tutorial : http://wiki.squid-cache.org/SquidFaq/ReverseProxy
-
-In summary, I added this lines from the tutorial :
+_In summary, I added this lines from the tutorial :_
 
 `http_port 8080 accel defaultsite=streaming.str`
 (here is the port where squid is listening on(8080), `accel` define that squid is running in reverse mode. `defaultsite=streaming.str` is the Host header returned by squid, put what you want)
@@ -27,7 +24,7 @@ In summary, I added this lines from the tutorial :
 `cache_peer 127.0.0.1 parent 9000 0 no-query originserver`
 (the service to forward, here this is my peerflix-server who is running on the port 9000 on localhost (127.0.0.1)
 
-And I followed an another tutorial to put an NSCA auth on squid.
+**And I followed an another tutorial to put an NSCA auth on squid.**
 
 I created the password file (run theses command in root user, `sudo -i`)
 
@@ -56,11 +53,12 @@ Lines explinations :
 *  `auth_param basic credentialsttl 2 hours` : time for the session.
 *  `acl Users proxy_auth REQUIRED` : Set to required for users the authentifcation
 
-Then you must add a rule to your firewall to deny all connection without localhost to port 9000
+**Then you must add a rule to your firewall to deny all connection without localhost to port 9000**
 
 Here I used ufw:
 ** `sudo ufw deny port 9000`**
  **`sudo ufw allow from 127.0.0.1 to 127.0.0.1 port 9000`**
+
 
 It's working on vlc (android & pc) because vlc support http auth.
 
