@@ -1,5 +1,5 @@
 # How to put a password on peerflix server using basic-auth
-This is a guide for putting a password on peerflix-server without using squirt or Nginx. 
+This is a guide for putting a password on peerflix-server without using squit or Nginx. 
 
 Tested on Ubuntu 16.04
 ## requirements
