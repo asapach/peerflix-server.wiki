@@ -2,7 +2,7 @@
 This is a guide for putting a password on peerflix-server without using squit or Nginx. 
 
 Tested on Ubuntu 16.04
-## requirements
+## Prerequirements
 You need to install `basic-auth` and `nano`
 
 `npm install basic-auth`
