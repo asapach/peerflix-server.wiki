@@ -50,7 +50,7 @@ to
 > 1. return unauthorized(res);
 > 1. };
 
-P.S.: replace `your_ user` and `your_pass` with your desidered username and password
+P.S.: replace `your_ user` and `your_pass` with your desired username and password
 
 Click `Ctrl` + `X` then click two times `enter` to exit
 ## Restarting peerflix-server
