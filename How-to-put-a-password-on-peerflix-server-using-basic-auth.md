@@ -14,7 +14,7 @@ You need to install `basic-auth` and `nano`
 
 or
 
-* if you are running peerflix-server with forever `forever stop /usr/bin/peerflix-server`
+* if you are running peerflix-server with forever `forever stop $(which peerflix-server)`
 ## Adding Password
 Open the file `index.js` with `nano`
 
