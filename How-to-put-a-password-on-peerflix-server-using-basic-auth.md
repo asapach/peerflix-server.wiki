@@ -35,7 +35,7 @@ to
 > 1. api.use(function (req, res, next) {
 > 1. function unauthorized(res) {
 > 1. res.set('WWW-Authenticate', 'Basic realm=Authorization Required');
-> 1. eturn res.send(401);
+> 1. return res.send(401);
 > 1. };
 > 1. var user = basicAuth(req);
 > 1. if (!user || !user.name || !user.pass) {
