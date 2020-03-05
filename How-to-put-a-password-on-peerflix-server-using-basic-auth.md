@@ -54,7 +54,7 @@ api.use(function (req, res, next) {
   } else {
     return unauthorized(res);
   }
-};
+});
 ```
 
 P.S.: replace `your_ user` and `your_pass` with your desired username and password
