@@ -22,33 +22,40 @@ Open the file `index.js` with `nano`
 
 and replace
 
-> 16. api.use(function (req, res, next) {
-> 1.   res.header('Access-Control-Allow-Origin', '*');
-> 1.   res.header('Access-Control-Allow-Methods', 'OPTIONS, POST, GET, PUT, DELETE');
-> 1.   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+```
+api.use(function (req, res, next) {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'OPTIONS, POST, GET, PUT, DELETE');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+  next();
+});
+```
 
 to
 
-> 16. var basicAuth = require('basic-auth');
-> 1. var dvnuser = 'your_user';
-> 1. var dvnpass = 'your_pass';
-> 1. api.use(function (req, res, next) {
-> 1. function unauthorized(res) {
-> 1. res.set('WWW-Authenticate', 'Basic realm=Authorization Required');
-> 1. return res.send(401);
-> 1. };
-> 1. var user = basicAuth(req);
-> 1. if (!user || !user.name || !user.pass) {
-> 1. return unauthorized(res);
-> 1. };
-> 1. if (user.name === dvnuser && user.pass === dvnpass) {
-> 1. res.header('Access-Control-Allow-Origin', '*');
-> 1. res.header('Access-Control-Allow-Methods', 'OPTIONS, POST, GET, PUT, DELETE');
-> 1. res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-> 1. return next();
-> 1. } else {
-> 1. return unauthorized(res);
-> 1. };
+```
+var basicAuth = require('basic-auth');
+var dvnuser = 'your_user';
+var dvnpass = 'your_pass';
+api.use(function (req, res, next) {
+  function unauthorized(res) {
+    res.set('WWW-Authenticate', 'Basic realm=Authorization Required');
+    return res.send(401);
+  }
+  var user = basicAuth(req);
+  if (!user || !user.name || !user.pass) {
+    return unauthorized(res);
+  };
+  if (user.name === dvnuser && user.pass === dvnpass) {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'OPTIONS, POST, GET, PUT, DELETE');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    return next();
+  } else {
+    return unauthorized(res);
+  }
+};
+```
 
 P.S.: replace `your_ user` and `your_pass` with your desired username and password
 
