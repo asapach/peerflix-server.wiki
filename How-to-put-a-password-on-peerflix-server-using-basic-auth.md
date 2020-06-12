@@ -18,7 +18,7 @@ or
 ## Adding Password
 Open the file `index.js` with `nano`
 
-`nano /usr/lib/node_modules/peerflix-server/server/index.js`
+`nano /usr/local/lib/node_modules/peerflix-server/server/index.js`
 
 and replace
 
